@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusFlow | Suíte de Produtividade para Windows</title>
+    <meta name="description" content="Página inicial oficial do aplicativo desktop NexusFlow, desenvolvido por Bárbara Bettanin, com informações sobre módulos e integração Google OAuth.">
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-hover: #4338CA;
+            --primary-light: #C7C4F7;
+            --primary-soft: #F3F2FD;
+            --bg: #F9F9FA;
+            --surface: #FFFFFF;
+            --border: #ECECEC;
+            --border-strong: #E2E8F0;
+            --text: #1E293B;
+            --text-body: #4B4B4B;
+            --muted: #64748B;
+            --shadow-low: 0 4px 16px rgba(15, 23, 42, 0.05);
+            --shadow-hover: 0 8px 24px rgba(15, 23, 42, 0.08);
+            --radius-card: 14px;
+            --radius-btn: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(79, 70, 229, 0.08), transparent 42%),
+                radial-gradient(circle at 88% 90%, rgba(199, 196, 247, 0.22), transparent 40%);
+            background-attachment: fixed;
+            color: var(--text-body);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            padding: 20px 0;
+        }
+
+        .topbar {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border: 1.2px solid var(--border);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-low);
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            color: var(--text);
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .brand span {
+            color: var(--primary);
+            margin-left: 2px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: var(--radius-btn);
+            transition: background-color 0.16s ease, color 0.16s ease;
+        }
+
+        nav a:hover {
+            background-color: #F2F2F3;
+            color: var(--primary);
+        }
+
+        nav a.active {
+            background-color: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        main {
+            flex: 1;
+            padding: 12px 0 40px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1.2px solid var(--border);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-low);
+            padding: 32px;
+            margin-bottom: 20px;
+        }
+
+        .hero {
+            padding: 40px 36px;
+            background-image: radial-gradient(circle at 12% 12%, rgba(79, 70, 229, 0.06), transparent 65%);
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: var(--primary);
+            background: var(--primary-soft);
+            border: 1.2px solid var(--primary-light);
+            border-radius: 999px;
+            padding: 5px 12px;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 30px;
+            line-height: 1.25;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 14px;
+        }
+
+        h2 {
+            font-size: 18px;
+            line-height: 1.35;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+
+        h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        p {
+            font-size: 14.5px;
+            margin-bottom: 12px;
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: var(--muted);
+            max-width: 720px;
+            margin-bottom: 24px;
+        }
+
+        .meta {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: -6px;
+            margin-bottom: 22px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 700;
+            padding: 10px 18px;
+            border-radius: var(--radius-btn);
+            transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #FFFFFF;
+            border: 1.2px solid var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            border-color: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--text);
+            border: 1.2px solid var(--border-strong);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-soft);
+            border-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .mini-card {
+            background: var(--surface);
+            border: 1.2px solid var(--border);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-low);
+            padding: 20px;
+            transition: box-shadow 0.16s ease, border-color 0.16s ease;
+        }
+
+        .mini-card:hover {
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary-light);
+        }
+
+        .mini-card p {
+            font-size: 13.5px;
+            color: var(--muted);
+        }
+
+        .accent-line {
+            width: 28px;
+            height: 4px;
+            border-radius: 2px;
+            background: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .section-block {
+            padding-top: 22px;
+            margin-top: 22px;
+            border-top: 1.2px solid var(--border);
+        }
+
+        .section-block:first-of-type {
+            padding-top: 0;
+            margin-top: 0;
+            border-top: 0;
+        }
+
+        ul, ol {
+            padding-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        li {
+            font-size: 14.5px;
+            margin-bottom: 6px;
+        }
+
+        li:last-child {
+            margin-bottom: 0;
+        }
+
+        code {
+            font-family: Consolas, "Cascadia Code", monospace;
+            font-size: 12.5px;
+            background: var(--primary-soft);
+            color: var(--primary-hover);
+            padding: 2px 6px;
+            border-radius: 5px;
+            word-break: break-word;
+        }
+
+        .highlight-box {
+            background: var(--primary-soft);
+            border: 1.2px solid var(--primary-light);
+            border-radius: 10px;
+            padding: 16px 18px;
+            margin: 14px 0;
+        }
+
+        .highlight-box p {
+            font-size: 13.5px;
+            color: var(--text);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 14px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1.2px solid var(--border);
+            vertical-align: top;
+        }
+
+        th {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--muted);
+            background: #F8FAFC;
+        }
+
+        a.inline-link {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        a.inline-link:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            padding: 18px 0 28px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12.5px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        @media (max-width: 640px) {
+            .card, .hero {
+                padding: 24px 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .topbar {
+                padding: 12px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="topbar">
+                <a href="index.html" class="brand">NEXUS<span>FLOW</span></a>
+                <nav aria-label="Navegação principal">
+                    <a href="index.html" class="active">Início</a>
+                    <a href="privacidade.html">Privacidade</a>
+                    <a href="termos.html">Termos de Uso</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div class="container">
+            <section class="card hero">
+                <div class="badge">Aplicativo Desktop para Windows</div>
+                <h1>NexusFlow, produtividade modular com integração opcional ao Google</h1>
+                <p class="subtitle">
+                    Desenvolvido por Bárbara Bettanin, o NexusFlow reúne ferramentas de organização pessoal,
+                    gestão de PDF, edição de mídia, utilitários de texto e automação de janelas em uma única interface.
+                </p>
+                <div class="actions">
+                    <a href="privacidade.html" class="btn btn-primary">Política de Privacidade</a>
+                    <a href="termos.html" class="btn btn-secondary">Termos de Serviço</a>
+                </div>
+            </section>
+
+            <section class="grid" aria-label="Principais categorias de módulos">
+                <article class="mini-card">
+                    <div class="accent-line"></div>
+                    <h3>Produtividade e Agenda</h3>
+                    <p>Integração direta com Google Agenda e Google Tarefas, gerenciador financeiro, cofre local de senhas e buscadores rápidos.</p>
+                </article>
+                <article class="mini-card">
+                    <div class="accent-line"></div>
+                    <h3>Texto e IA</h3>
+                    <p>Formatador de texto, leitura em voz alta, transcrição de áudio, corretor ortográfico, tradutor, Chat IA Gemini e resumidor via navegador integrado.</p>
+                </article>
+                <article class="mini-card">
+                    <div class="accent-line"></div>
+                    <h3>PDF e Mídia</h3>
+                    <p>Gestor completo de PDF, editores e conversores de imagem e vídeo, além de captura de texto da tela e gravador de tela.</p>
+                </article>
+                <article class="mini-card">
+                    <div class="accent-line"></div>
+                    <h3>Utilitários e Sistema</h3>
+                    <p>Divisor de tela, regras de maximização de janelas, janelas ocultas, cronômetro, Pomodoro, seletor de cores, Web Tools e manutenção.</p>
+                </article>
+            </section>
+
+            <section class="card">
+                <h2>Como funciona a integração com a Conta Google</h2>
+                <p>
+                    A conexão com a Conta Google é opcional e utilizada exclusivamente para os recursos solicitados pelo próprio usuário,
+                    como visualizar, criar e gerenciar compromissos na Google Agenda e tarefas no Google Tarefas dentro do módulo Agenda.
+                </p>
+                <p>
+                    Os tokens de autenticação ficam armazenados apenas localmente no computador do usuário, na pasta
+                    <code>%AppData%\NexusFlow\Tokens</code>, sem envio para servidores próprios ou venda de informações a terceiros.
+                    O acesso pode ser desconectado a qualquer momento nas configurações do aplicativo ou diretamente nas permissões da Conta Google.
+                </p>
+            </section>
+
+            <section class="card">
+                <h2>Responsável e contato</h2>
+                <p>
+                    O NexusFlow é um aplicativo desktop desenvolvido e mantido por <strong>Bárbara Bettanin</strong>.
+                    Para dúvidas sobre funcionamento, privacidade ou revogação de acesso, utilize o endereço de e-mail de suporte exibido na tela de permissão OAuth do Google ao vincular sua conta.
+                </p>
+                <p>
+                    Consulte os detalhes completos na <a href="privacidade.html" class="inline-link">Política de Privacidade</a>
+                    e nos <a href="termos.html" class="inline-link">Termos de Serviço</a>.
+                </p>
+            </section>
+        </div>
+    </main>
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="index.html">Página Inicial</a>
+                <a href="privacidade.html">Política de Privacidade</a>
+                <a href="termos.html">Termos de Serviço</a>
+            </div>
+            <p>&copy; 2026 Bárbara Bettanin. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>
